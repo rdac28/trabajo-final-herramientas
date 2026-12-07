@@ -1,0 +1,39 @@
+name: Grupo Renzo
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  CURSO: "Herramientas de Desarrollo"
+  CICLO: "7mo Ciclo"
+  MOSTRAR_DESPEDIDA: "si"
+
+jobs:
+  mi-tarea:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prueba de mensajes
+        run: echo "Hola grupo, este es mi saludo desde GitHub Actions"
+
+      - name: Variables creada en el workflow
+        run: |
+          echo "Curso: $CURSO"
+          echo "Ciclo: $CICLO"
+          echo "Despedida activa: $MOSTRAR_DESPEDIDA"
+
+      - name: Variables del entorno del Github. Actions
+        run: |
+          echo "Nombre del repo: ${{ github.repository }}"
+          echo "Usuario: ${{ github.actor }}"
+          echo "Rama: ${{ github.ref_name }}"
+
+      - name: Con Despedida
+        if: env.MOSTRAR_DESPEDIDA == 'si'
+        run: echo "Nos vemos, trabajo terminado"
+
+      - name: Sin despedida
+        if: env.MOSTRAR_DESPEDIDA == 'no'
+        run: echo "Este texto nunca va a salir"
